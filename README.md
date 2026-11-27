@@ -43,17 +43,24 @@ A clean, mobile-first, zero-friction single-page web app where:
 
 ---
 
-## 🎯 Outreach Pitch Script
+## 🎯 Outreach Pitch Script (Personalized by Priyanka)
 
-Copy and send this to 20 local business owners on Instagram DM or WhatsApp:
+Copy and send this directly to local business owners on Instagram DM or WhatsApp:
 
 ```text
 Hi [Doctor / Owner Name]! 👋
-I saw [Business Name] on Google Maps and loved your reviews! 🌟
+
+I'm Priyanka, an independent web developer. I was checking out local businesses in [Area/City] on Google Maps and noticed [Business Name] has really great reviews! 🌟
 
 I noticed your profile doesn't have an instant 1-click WhatsApp booking/order link, which means mobile visitors might drop off instead of reaching out.
 
-I built a quick live prototype for your business that lets customers choose their date/items and book directly on your WhatsApp in 20 seconds. Can I send you a 15-second preview link? (No cost at all)
+I built a quick live prototype specifically for your business that lets customers choose their date/items and message directly on your WhatsApp in 20 seconds. 
+
+Would love to send you a quick 15-second preview link to take a look? (No cost or obligation at all)
+
+Warm regards,  
+Priyanka Kumari  
+Web Developer • https://kepvion.github.io/quickbiz-web-suite/
 ```
 
 ---
