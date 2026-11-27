@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velvet & Whisk Bakehouse | Artisanal Cakes & WhatsApp Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              900: '#881337',
+            },
+            amberBakery: '#d97706',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(244, 63, 94, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-rose-50 via-white to-amber-50/30 text-gray-800 min-h-screen pb-28">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-brand-900 text-rose-100 text-xs sm:text-sm py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
+    <span>✨ 100% Eggless Options Available</span>
+    <span>•</span>
+    <span>🛵 Free Home Delivery on orders above ₹1,200</span>
+    <span>•</span>
+    <span class="bg-rose-600/40 px-2 py-0.5 rounded text-white font-bold">Pune / Baner</span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-600 to-amber-500 flex items-center justify-center text-white font-serif text-xl font-bold shadow-md">
+          V
+        </div>
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold text-gray-900 leading-tight">Velvet & Whisk</h1>
+          <p class="text-xs text-rose-600 font-medium">Artisanal Patisserie & Cakes</p>
+        </div>
+      </div>
+      
+      <a href="#menu" class="bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-all flex items-center gap-1.5">
+        <span>Order on WhatsApp</span>
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-4xl mx-auto px-4 pt-6 pb-8">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-rose-900 via-rose-800 to-amber-900 text-white p-6 sm:p-10 shadow-xl">
+      <div class="relative z-10 max-w-xl">
+        <span class="inline-block bg-amber-400 text-amber-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+          Freshly Baked Daily
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-3">
+          Handcrafted Cakes for Your Sweetest Moments.
+        </h2>
+        <p class="text-rose-100 text-sm sm:text-base mb-6 leading-relaxed">
+          Select your flavor, weight, and custom message below. Order gets delivered straight to our kitchen on WhatsApp with 1 tap.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-rose-200">
+          <span class="flex items-center gap-1">⭐ 4.9 (420+ Reviews)</span>
+          <span>•</span>
+          <span>🎂 Custom Design Friendly</span>
+          <span>•</span>
+          <span>⚡ Same-Day Delivery available</span>
+        </div>
+      </div>
+      <div class="absolute -right-10 -bottom-10 opacity-20 sm:opacity-30 pointer-events-none text-9xl">
+        🎂
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Tabs -->
+  <section class="max-w-4xl mx-auto px-4 mb-6">
+    <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <button onclick="filterCategory('all')" class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all whitespace-nowrap" data-cat="all">All Specialties</button>
+      <button onclick="filterCategory('cakes')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all whitespace-nowrap" data-cat="cakes">Signature Cakes</button>
+      <button onclick="filterCategory('cheesecakes')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all whitespace-nowrap" data-cat="cheesecakes">Cheesecakes & Brownies</button>
+      <button onclick="filterCategory('custom')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all whitespace-nowrap" data-cat="custom">Theme & Custom Bakes</button>
+    </div>
+  </section>
+
+  <!-- Menu Products Grid -->
+  <main id="menu" class="max-w-4xl mx-auto px-4">
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <!-- Cards rendered via JS -->
+    </div>
+  </main>
+
+  <!-- Interactive Order Modal / Drawer -->
+  <div id="order-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 bg-gray-100 rounded-full w-8 h-8 flex items-center justify-center font-bold">✕</button>
+
+      <div class="flex items-center gap-3 mb-4 border-b pb-3">
+        <img id="modal-img" src="" alt="Cake" class="w-16 h-16 rounded-xl object-cover shadow-sm">
+        <div>
+          <span class="text-xs font-bold text-rose-600 uppercase tracking-wide" id="modal-cat">Signature Cake</span>
+          <h3 id="modal-title" class="font-serif text-lg font-bold text-gray-900 leading-snug">Belgian Dark Truffle</h3>
+          <p class="text-sm font-bold text-gray-800" id="modal-price-display">Base: ₹750 (0.5 kg)</p>
+        </div>
+      </div>
+
+      <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-4 text-sm">
+        <!-- Weight -->
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1.5">Select Weight / Size</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer border rounded-xl p-2.5 text-center has-[:checked]:border-brand-600 has-[:checked]:bg-rose-50 transition">
+              <input type="radio" name="weight" value="0.5" checked onchange="calculateTotal()" class="hidden">
+              <div class="font-bold text-gray-800">0.5 kg</div>
+              <div class="text-[11px] text-gray-500">Serves 3-4</div>
+            </label>
+            <label class="cursor-pointer border rounded-xl p-2.5 text-center has-[:checked]:border-brand-600 has-[:checked]:bg-rose-50 transition">
+              <input type="radio" name="weight" value="1.0" onchange="calculateTotal()" class="hidden">
+              <div class="font-bold text-gray-800">1.0 kg</div>
+              <div class="text-[11px] text-gray-500">Serves 7-9</div>
+            </label>
+            <label class="cursor-pointer border rounded-xl p-2.5 text-center has-[:checked]:border-brand-600 has-[:checked]:bg-rose-50 transition">
+              <input type="radio" name="weight" value="1.5" onchange="calculateTotal()" class="hidden">
+              <div class="font-bold text-gray-800">1.5 kg</div>
+              <div class="text-[11px] text-gray-500">Serves 12+</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Flavor Customization -->
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Cake Base / Cream Type</label>
+          <select id="flavor-select" class="w-full border rounded-xl p-2.5 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+            <option value="Standard Belgian Chocolate">Classic Belgian Truffle Ganache</option>
+            <option value="Extra Dark 70% Cocoa">Extra Dark 70% Cocoa (Less Sweet)</option>
+            <option value="Hazelnut Crunch Infusion (+₹100)">Hazelnut Crunch Infusion (+₹100)</option>
+            <option value="Nutella Swirl (+₹100)">Nutella Swirl (+₹100)</option>
+          </select>
+        </div>
+
+        <!-- Custom Message -->
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Message on Cake (Optional)</label>
+          <input type="text" id="cake-msg" placeholder="e.g. Happy 25th Birthday Sneha! ❤️" class="w-full border rounded-xl p-2.5 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+        </div>
+
+        <!-- Eggless checkbox -->
+        <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">
+          <input type="checkbox" id="eggless-check" checked class="w-4 h-4 text-emerald-600 rounded">
+          <label for="eggless-check" class="text-xs font-semibold text-emerald-900 cursor-pointer">
+            🌱 100% Eggless Preparation (Strict Vegetarian Kitchen)
+          </label>
+        </div>
+
+        <!-- Date & Contact -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Delivery / Pickup Date</label>
+            <input type="date" id="order-date" required class="w-full border rounded-xl p-2 bg-gray-50 focus:bg-white outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Time Slot</label>
+            <select id="order-slot" class="w-full border rounded-xl p-2 bg-gray-50 focus:bg-white outline-none">
+              <option value="12 PM - 3 PM">12:00 PM - 3:00 PM</option>
+              <option value="4 PM - 7 PM">4:00 PM - 7:00 PM</option>
+              <option value="7 PM - 10 PM">7:00 PM - 10:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Customer info -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Your Name</label>
+            <input type="text" id="cust-name" required placeholder="Sneha K." class="w-full border rounded-xl p-2 bg-gray-50 outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Delivery Area / Locality</label>
+            <input type="text" id="cust-loc" required placeholder="Baner / Aundh" class="w-full border rounded-xl p-2 bg-gray-50 outline-none">
+          </div>
+        </div>
+
+        <!-- Price breakdown & WhatsApp CTA -->
+        <div class="pt-3 border-t">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm font-semibold text-gray-600">Estimated Total:</span>
+            <span class="text-2xl font-extrabold text-brand-700" id="total-price-display">₹750</span>
+          </div>
+
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-2xl shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 text-base transition-all transform active:scale-[0.98]">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>Send Order via WhatsApp</span>
+          </button>
+          <p class="text-[11px] text-center text-gray-500 mt-2">Opens official WhatsApp chat with pre-filled order specs. No payment deducted now.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Quick Contact Bar for Mobile -->
+  <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-rose-100 p-3 z-30 shadow-lg">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <div>
+        <p class="text-xs text-gray-500">Craving something custom?</p>
+        <p class="text-xs font-bold text-gray-800">Share your reference image with chef</p>
+      </div>
+      <a href="https://wa.me/919686801390?text=Hi%20Velvet%20%26%20Whisk!%20I%20have%20a%20custom%20cake%20reference%20photo%20I%20would%20like%20a%20quote%20for." target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full flex items-center gap-1.5 shadow-sm">
+        <span>Chat on WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        category: 'cakes',
+        title: 'Belgian Truffle Ganache',
+        tag: 'Bestseller',
+        priceHalfKg: 750,
+        desc: 'Rich 55% Belgian chocolate ganache layered with moist sponge and dark chocolate drizzle.',
+        image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 2,
+        category: 'cakes',
+        title: 'Royal Red Velvet & Cream Cheese',
+        tag: 'Chef Signature',
+        priceHalfKg: 850,
+        desc: 'Velvety crimson sponge layered with authentic Philadelphia cream cheese frosting.',
+        image: 'https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 3,
+        category: 'cheesecakes',
+        title: 'Lotus Biscoff Baked Cheesecake',
+        tag: 'Trending',
+        priceHalfKg: 950,
+        desc: 'Slow baked New York style cheesecake topped with warm speculoos Biscoff spread and biscuit crunch.',
+        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 4,
+        category: 'cakes',
+        title: 'Royal Rasmalai & Pistachio Fusion',
+        tag: 'Festive Favorite',
+        priceHalfKg: 800,
+        desc: 'Cardamom scented sponge soaked in saffron anglo-rabri, topped with fresh juicy rasmalai.',
+        image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 5,
+        category: 'cheesecakes',
+        title: 'Nutella Fudgy Brownie Slab',
+        tag: 'Box of 6',
+        priceHalfKg: 650,
+        desc: 'Dense, crinkly-top dark chocolate brownies swirled with pure roasted hazelnut Nutella.',
+        image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 6,
+        category: 'custom',
+        title: 'Floral Pastel Theme Cake',
+        tag: 'Custom Birthday',
+        priceHalfKg: 1100,
+        desc: 'Multi-tiered customized aesthetic cake decorated with handcrafted edible flowers and gold foil.',
+        image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?w=600&auto=format&fit=crop&q=80'
+      }
+    ];
+
+    let selectedProduct = products[0];
+
+    // Set default date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('order-date').value = tomorrow.toISOString().split('T')[0];
+
+    function renderProducts(items) {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = items.map(p => `
+        <div class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="relative h-48 sm:h-52 overflow-hidden bg-gray-100">
+            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-brand-700 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">
+              ${p.tag}
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between mb-1">
+                <h3 class="font-serif text-lg font-bold text-gray-900">${p.title}</h3>
+                <span class="text-brand-600 font-extrabold text-base">₹${p.priceHalfKg}<span class="text-xs text-gray-500 font-normal"> / 0.5kg</span></span>
+              </div>
+              <p class="text-xs text-gray-600 leading-relaxed mb-4">${p.desc}</p>
+            </div>
+            <button onclick="openOrderModal(${p.id})" class="w-full bg-brand-50 hover:bg-brand-600 text-brand-600 hover:text-white font-bold py-2.5 px-4 rounded-xl border border-brand-200 hover:border-brand-600 transition-all text-xs sm:text-sm flex items-center justify-center gap-2">
+              <span>Customize & Order</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCategory(cat) {
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all whitespace-nowrap";
+        } else {
+          btn.className = "cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all whitespace-nowrap";
+        }
+      });
+
+      if (cat === 'all') {
+        renderProducts(products);
+      } else {
+        renderProducts(products.filter(p => p.category === cat));
+      }
+    }
+
+    function openOrderModal(id) {
+      selectedProduct = products.find(p => p.id === id);
+      document.getElementById('modal-img').src = selectedProduct.image;
+      document.getElementById('modal-title').innerText = selectedProduct.title;
+      document.getElementById('modal-cat').innerText = selectedProduct.tag;
+      document.getElementById('modal-price-display').innerText = `Base: ₹${selectedProduct.priceHalfKg} (0.5 kg)`;
+      
+      calculateTotal();
+      document.getElementById('order-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('order-modal').classList.add('hidden');
+    }
+
+    function calculateTotal() {
+      const weightVal = parseFloat(document.querySelector('input[name="weight"]:checked').value);
+      let base = selectedProduct.priceHalfKg * (weightVal / 0.5);
+      
+      // Check flavor extras
+      const flavor = document.getElementById('flavor-select').value;
+      if (flavor.includes('+₹100')) {
+        base += 100;
+      }
+
+      document.getElementById('total-price-display').innerText = `₹${Math.round(base)}`;
+      return Math.round(base);
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const total = calculateTotal();
+      const weight = document.querySelector('input[name="weight"]:checked').value;
+      const flavor = document.getElementById('flavor-select').value;
+      const msg = document.getElementById('cake-msg').value || 'None';
+      const isEggless = document.getElementById('eggless-check').checked ? 'Yes (100% Eggless)' : 'Standard with egg';
+      const date = document.getElementById('order-date').value;
+      const slot = document.getElementById('order-slot').value;
+      const name = document.getElementById('cust-name').value;
+      const loc = document.getElementById('cust-loc').value;
+
+      // Clean WhatsApp message formatting
+      const text = `*NEW CAKE ORDER - Velvet %26 Whisk*%0A--------------------------------%0A*Customer:* ${encodeURIComponent(name)}%0A*Item:* ${encodeURIComponent(selectedProduct.title)}%0A*Weight:* ${weight} kg%0A*Preference:* ${encodeURIComponent(isEggless)}%0A*Flavor/Base:* ${encodeURIComponent(flavor)}%0A*Message on Cake:* "${encodeURIComponent(msg)}"%0A*Date:* ${date} (${encodeURIComponent(slot)})%0A*Delivery Area:* ${encodeURIComponent(loc)}%0A*Estimated Total:* ₹${total}%0A--------------------------------%0APlease confirm kitchen availability and UPI payment details!`;
+
+      // Baker WhatsApp Number (Replace with client's actual number, e.g. 919686801390)
+      const bakerWhatsAppNumber = '919686801390';
+      const waUrl = `https://wa.me/${bakerWhatsAppNumber}?text=${text}`;
+
+      window.open(waUrl, '_blank');
+      closeModal();
+    }
+
+    // Initial render
+    renderProducts(products);
+  </script>
+</body>
+</html>
