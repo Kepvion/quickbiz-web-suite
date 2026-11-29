@@ -253,8 +253,9 @@
 
   <!-- Interactive Appointment Modal -->
   <div id="booking-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl relative">
-      <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 bg-gray-100 rounded-full w-8 h-8 flex items-center justify-center font-bold">✕</button>
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl relative animate-in fade-in slide-in-from-bottom-4 duration-200">
+      <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-3 sm:hidden"></div>
+      <button onclick="closeBookingModal()" aria-label="Close booking modal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 bg-slate-100 rounded-full w-10 h-10 flex items-center justify-center font-bold text-base active:scale-95 transition">✕</button>
 
       <div class="mb-4 border-b pb-3">
         <div class="inline-block bg-med-50 text-med-700 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">

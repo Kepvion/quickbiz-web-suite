@@ -100,10 +100,10 @@
   <!-- Filter Tabs -->
   <section class="max-w-4xl mx-auto px-4 mb-6">
     <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
-      <button onclick="filterCategory('all')" class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all whitespace-nowrap" data-cat="all">All Specialties</button>
-      <button onclick="filterCategory('cakes')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all whitespace-nowrap" data-cat="cakes">Signature Cakes</button>
-      <button onclick="filterCategory('cheesecakes')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all whitespace-nowrap" data-cat="cheesecakes">Cheesecakes & Brownies</button>
-      <button onclick="filterCategory('custom')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all whitespace-nowrap" data-cat="custom">Theme & Custom Bakes</button>
+      <button onclick="filterCategory('all')" class="cat-btn active min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all whitespace-nowrap flex items-center" data-cat="all">All Specialties</button>
+      <button onclick="filterCategory('cakes')" class="cat-btn min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all whitespace-nowrap flex items-center" data-cat="cakes">Signature Cakes</button>
+      <button onclick="filterCategory('cheesecakes')" class="cat-btn min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all whitespace-nowrap flex items-center" data-cat="cheesecakes">Cheesecakes & Brownies</button>
+      <button onclick="filterCategory('custom')" class="cat-btn min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-500 transition-all whitespace-nowrap flex items-center" data-cat="custom">Theme & Custom Bakes</button>
     </div>
   </section>
 
@@ -118,7 +118,7 @@
   <div id="order-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all">
     <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl relative animate-in fade-in slide-in-from-bottom-4 duration-200">
       <div class="w-12 h-1.5 bg-gray-300 rounded-full mx-auto mb-3 sm:hidden"></div>
-      <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 bg-gray-100 rounded-full w-8 h-8 flex items-center justify-center font-bold">✕</button>
+      <button onclick="closeModal()" aria-label="Close modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 bg-gray-100 rounded-full w-10 h-10 flex items-center justify-center font-bold text-base active:scale-95 transition">✕</button>
 
       <div class="flex items-center gap-3 mb-4 border-b pb-3">
         <img id="modal-img" src="" alt="Cake" class="w-16 h-16 rounded-xl object-cover shadow-sm">
