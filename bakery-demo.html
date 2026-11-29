@@ -153,13 +153,44 @@
 
         <!-- Flavor Customization -->
         <div>
-          <label class="block font-semibold text-gray-700 mb-1">Cake Base / Cream Type</label>
-          <select id="flavor-select" class="w-full border rounded-xl p-2.5 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-500 outline-none">
-            <option value="Standard Belgian Chocolate">Classic Belgian Truffle Ganache</option>
-            <option value="Extra Dark 70% Cocoa">Extra Dark 70% Cocoa (Less Sweet)</option>
-            <option value="Hazelnut Crunch Infusion (+₹100)">Hazelnut Crunch Infusion (+₹100)</option>
-            <option value="Nutella Swirl (+₹100)">Nutella Swirl (+₹100)</option>
-          </select>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block font-semibold text-gray-700">Select Flavor / Infusion</label>
+            <span id="flavor-active-note" class="text-[11px] text-brand-600 font-medium">Classic Belgian Recipe</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2" id="flavor-options">
+            <label class="cursor-pointer border rounded-xl p-2.5 flex items-center justify-between has-[:checked]:border-brand-600 has-[:checked]:bg-rose-50/60 transition-all">
+              <div>
+                <input type="radio" name="flavor" value="Classic Belgian Ganache" checked onchange="updateFlavor('Classic Belgian Ganache', 'Classic Belgian Recipe')" class="hidden">
+                <div class="font-bold text-gray-800 text-xs">Belgian Ganache</div>
+                <div class="text-[10px] text-gray-500">Rich 55% dark</div>
+              </div>
+              <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Standard</span>
+            </label>
+            <label class="cursor-pointer border rounded-xl p-2.5 flex items-center justify-between has-[:checked]:border-brand-600 has-[:checked]:bg-rose-50/60 transition-all">
+              <div>
+                <input type="radio" name="flavor" value="Extra Dark 70% Cocoa" onchange="updateFlavor('Extra Dark 70% Cocoa', 'Intense cacao notes')" class="hidden">
+                <div class="font-bold text-gray-800 text-xs">70% Extra Dark</div>
+                <div class="text-[10px] text-gray-500">Low sweetness</div>
+              </div>
+              <span class="text-[10px] font-semibold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded">Smooth</span>
+            </label>
+            <label class="cursor-pointer border rounded-xl p-2.5 flex items-center justify-between has-[:checked]:border-brand-600 has-[:checked]:bg-rose-50/60 transition-all">
+              <div>
+                <input type="radio" name="flavor" value="Hazelnut Crunch Infusion (+₹100)" onchange="updateFlavor('Hazelnut Crunch Infusion (+₹100)', 'Roasted hazelnuts added')" class="hidden">
+                <div class="font-bold text-gray-800 text-xs">Hazelnut Crunch</div>
+                <div class="text-[10px] text-gray-500">Praline crisp</div>
+              </div>
+              <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">+₹100</span>
+            </label>
+            <label class="cursor-pointer border rounded-xl p-2.5 flex items-center justify-between has-[:checked]:border-brand-600 has-[:checked]:bg-rose-50/60 transition-all">
+              <div>
+                <input type="radio" name="flavor" value="Nutella Swirl (+₹100)" onchange="updateFlavor('Nutella Swirl (+₹100)', 'Creamy hazelnut cocoa')" class="hidden">
+                <div class="font-bold text-gray-800 text-xs">Nutella Swirl</div>
+                <div class="text-[10px] text-gray-500">Decadent cream</div>
+              </div>
+              <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">+₹100</span>
+            </label>
+          </div>
         </div>
 
         <!-- Custom Message -->
@@ -357,12 +388,18 @@
       document.getElementById('order-modal').classList.add('hidden');
     }
 
+    function updateFlavor(flavorName, note) {
+      document.getElementById('flavor-active-note').innerText = note;
+      calculateTotal();
+    }
+
     function calculateTotal() {
       const weightVal = parseFloat(document.querySelector('input[name="weight"]:checked').value);
       let base = selectedProduct.priceHalfKg * (weightVal / 0.5);
       
       // Check flavor extras
-      const flavor = document.getElementById('flavor-select').value;
+      const flavorInput = document.querySelector('input[name="flavor"]:checked');
+      const flavor = flavorInput ? flavorInput.value : 'Classic Belgian Ganache';
       if (flavor.includes('+₹100')) {
         base += 100;
       }
@@ -375,7 +412,8 @@
       e.preventDefault();
       const total = calculateTotal();
       const weight = document.querySelector('input[name="weight"]:checked').value;
-      const flavor = document.getElementById('flavor-select').value;
+      const flavorInput = document.querySelector('input[name="flavor"]:checked');
+      const flavor = flavorInput ? flavorInput.value : 'Classic Belgian Ganache';
       const msg = document.getElementById('cake-msg').value || 'None';
       const isEggless = document.getElementById('eggless-check').checked ? 'Yes (100% Eggless)' : 'Standard with egg';
       const date = document.getElementById('order-date').value;
