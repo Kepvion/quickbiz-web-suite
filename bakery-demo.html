@@ -116,7 +116,8 @@
 
   <!-- Interactive Order Modal / Drawer -->
   <div id="order-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl relative">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl relative animate-in fade-in slide-in-from-bottom-4 duration-200">
+      <div class="w-12 h-1.5 bg-gray-300 rounded-full mx-auto mb-3 sm:hidden"></div>
       <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 bg-gray-100 rounded-full w-8 h-8 flex items-center justify-center font-bold">✕</button>
 
       <div class="flex items-center gap-3 mb-4 border-b pb-3">
@@ -148,6 +149,19 @@
               <div class="font-bold text-gray-800">1.5 kg</div>
               <div class="text-[11px] text-gray-500">Serves 12+</div>
             </label>
+          </div>
+        </div>
+
+        <!-- Quantity Selector -->
+        <div class="flex items-center justify-between bg-gray-50 border border-gray-200/80 rounded-xl p-2.5">
+          <div>
+            <span class="block font-semibold text-gray-800 text-xs">Quantity</span>
+            <span class="text-[10px] text-gray-500">Order multiple pieces / batches</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="changeQuantity(-1)" class="w-8 h-8 rounded-lg bg-white border border-gray-300 text-gray-700 font-bold flex items-center justify-center hover:bg-gray-100 active:scale-95 transition">-</button>
+            <span id="qty-display" class="font-bold text-gray-900 text-sm w-4 text-center">1</span>
+            <button type="button" onclick="changeQuantity(1)" class="w-8 h-8 rounded-lg bg-white border border-gray-300 text-gray-700 font-bold flex items-center justify-center hover:bg-gray-100 active:scale-95 transition">+</button>
           </div>
         </div>
 
@@ -384,6 +398,14 @@
       document.getElementById('order-modal').classList.remove('hidden');
     }
 
+    let currentQuantity = 1;
+
+    function changeQuantity(delta) {
+      currentQuantity = Math.max(1, currentQuantity + delta);
+      document.getElementById('qty-display').innerText = currentQuantity;
+      calculateTotal();
+    }
+
     function closeModal() {
       document.getElementById('order-modal').classList.add('hidden');
     }
@@ -404,8 +426,9 @@
         base += 100;
       }
 
-      document.getElementById('total-price-display').innerText = `₹${Math.round(base)}`;
-      return Math.round(base);
+      const total = Math.round(base * currentQuantity);
+      document.getElementById('total-price-display').innerText = `₹${total}`;
+      return total;
     }
 
     function handleOrderSubmit(e) {
@@ -422,7 +445,7 @@
       const loc = document.getElementById('cust-loc').value;
 
       // Clean WhatsApp message formatting
-      const text = `*NEW CAKE ORDER - Velvet %26 Whisk*%0A--------------------------------%0A*Customer:* ${encodeURIComponent(name)}%0A*Item:* ${encodeURIComponent(selectedProduct.title)}%0A*Weight:* ${weight} kg%0A*Preference:* ${encodeURIComponent(isEggless)}%0A*Flavor/Base:* ${encodeURIComponent(flavor)}%0A*Message on Cake:* "${encodeURIComponent(msg)}"%0A*Date:* ${date} (${encodeURIComponent(slot)})%0A*Delivery Area:* ${encodeURIComponent(loc)}%0A*Estimated Total:* ₹${total}%0A--------------------------------%0APlease confirm kitchen availability and UPI payment details!`;
+      const text = `*NEW CAKE ORDER - Velvet %26 Whisk*%0A--------------------------------%0A*Customer:* ${encodeURIComponent(name)}%0A*Item:* ${encodeURIComponent(selectedProduct.title)}%0A*Quantity:* ${currentQuantity}%0A*Weight:* ${weight} kg%0A*Preference:* ${encodeURIComponent(isEggless)}%0A*Flavor/Base:* ${encodeURIComponent(flavor)}%0A*Message on Cake:* "${encodeURIComponent(msg)}"%0A*Date:* ${date} (${encodeURIComponent(slot)})%0A*Delivery Area:* ${encodeURIComponent(loc)}%0A*Estimated Total:* ₹${total}%0A--------------------------------%0APlease confirm kitchen availability and UPI payment details!`;
 
       // Baker WhatsApp Number (Replace with client's actual number, e.g. 919686801390)
       const bakerWhatsAppNumber = '919686801390';
