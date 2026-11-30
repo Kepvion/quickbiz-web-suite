@@ -42,6 +42,14 @@ Explore the live functional prototypes included in this suite:
   * Morning and evening appointment slot reservation.
   * Structured appointment token request sent directly to clinic reception via WhatsApp.
 
+### 3. [Aura Luxe Salon & Spa](./salon-demo.html) — Luxury Unisex Salon & Wellness
+* **Live Demo:** [Launch Salon App](https://kepvion.github.io/quickbiz-web-suite/salon-demo.html)
+* **Highlights:**
+  * Curated service menu across Hair Couture, 7-Step Hydrafacials, Head Spa, and Bridal.
+  * Senior stylist selection (Toni&Guy trained master colorists & dermo-therapists).
+  * Real-time morning/afternoon/evening session slot reservation.
+  * 1-tap instant WhatsApp booking token sent to salon front desk.
+
 ---
 
 ## 🛠️ Technology Stack

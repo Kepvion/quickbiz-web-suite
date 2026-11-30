@@ -12,6 +12,19 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
 
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Aura Luxe Salon & Spa",
+    "description": "Luxury unisex salon, hydrafacials, couture hair styling, and wellness spa with instant WhatsApp appointment booking.",
+    "telephone": "+919552593022",
+    "openingHours": "Mo-Su 10:00-20:30",
+    "priceRange": "₹799 - ₹4,999"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -252,6 +265,19 @@
           <p class="text-[11px] text-center text-stone-500 mt-2">Zero booking fees. Pay at the salon counter after your service.</p>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Quick Reservation Bar -->
+  <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-amber-100 p-3 z-30 shadow-lg">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <div>
+        <p class="text-xs text-stone-500">Need a quick hair or skin appointment?</p>
+        <p class="text-xs font-bold text-slate-800">Direct Salon WhatsApp Helpline</p>
+      </div>
+      <button onclick="openBookingModal('General Styling Consultation')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+        <span>Instant WhatsApp Slot</span>
+      </button>
     </div>
   </div>
 
