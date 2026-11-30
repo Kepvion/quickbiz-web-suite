@@ -362,6 +362,68 @@
       }
     }
 
+    let selectedServiceTitle = 'Couture Haircut, Wash & Blowout';
+    let selectedServiceFee = 899;
+
+    function openBookingModal(serviceTitle, fee) {
+      if (serviceTitle) {
+        selectedServiceTitle = serviceTitle;
+        selectedServiceFee = fee || 899;
+        const select = document.getElementById('salon-service-select');
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === serviceTitle) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      document.getElementById('modal-service-display').innerText = `Selected: ${selectedServiceTitle} (₹${selectedServiceFee})`;
+      document.getElementById('salon-modal').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('salon-modal').classList.add('hidden');
+    }
+
+    function onServiceSelectChange() {
+      const select = document.getElementById('salon-service-select');
+      const opt = select.options[select.selectedIndex];
+      selectedServiceTitle = opt.value;
+      selectedServiceFee = opt.getAttribute('data-price') || 899;
+      document.getElementById('modal-service-display').innerText = `Selected: ${selectedServiceTitle} (₹${selectedServiceFee})`;
+    }
+
+    function handleSalonBookingSubmit(e) {
+      e.preventDefault();
+      const service = selectedServiceTitle;
+      const fee = selectedServiceFee;
+      const stylist = document.querySelector('input[name="stylist"]:checked').value;
+      const date = document.getElementById('salon-date').value;
+      const slot = document.querySelector('input[name="salon-slot"]:checked').value;
+      const name = document.getElementById('client-name').value;
+      const phone = document.getElementById('client-phone').value;
+
+      const text = `*NEW SALON APPOINTMENT - Aura Luxe*%0A--------------------------------%0A*Client:* ${encodeURIComponent(name)} (${encodeURIComponent(phone)})%0A*Service:* ${encodeURIComponent(service)} (₹${fee})%0A*Stylist:* ${encodeURIComponent(stylist)}%0A*Date:* ${date}%0A*Slot:* ${encodeURIComponent(slot)}%0A--------------------------------%0APlease confirm salon slot and stylist availability!`;
+
+      // Salon WhatsApp Number (e.g. 919552593022)
+      const salonNumber = '919552593022';
+      const waUrl = `https://wa.me/${salonNumber}?text=${text}`;
+
+      window.open(waUrl, '_blank');
+      closeBookingModal();
+    }
+
+    // Set default date to today
+    const today = new Date();
+    document.getElementById('salon-date').value = today.toISOString().split('T')[0];
+
+    // Keyboard accessibility
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('salon-modal').classList.contains('hidden')) {
+        closeBookingModal();
+      }
+    });
+
     renderSalonServices(salonServices);
   </script>
 </body>
