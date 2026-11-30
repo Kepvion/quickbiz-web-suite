@@ -92,5 +92,132 @@
     </div>
   </section>
 
+  <!-- Services Filter Tabs -->
+  <section class="max-w-4xl mx-auto px-4 mb-6">
+    <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <button onclick="filterSalonCategory('all')" class="salon-cat-btn active min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-600 text-white shadow-sm transition-all whitespace-nowrap flex items-center" data-cat="all">All Experiences</button>
+      <button onclick="filterSalonCategory('hair')" class="salon-cat-btn min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-amber-500 transition-all whitespace-nowrap flex items-center" data-cat="hair">Hair Couture</button>
+      <button onclick="filterSalonCategory('skin')" class="salon-cat-btn min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-amber-500 transition-all whitespace-nowrap flex items-center" data-cat="skin">Skin & Hydrafacial</button>
+      <button onclick="filterSalonCategory('spa')" class="salon-cat-btn min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-amber-500 transition-all whitespace-nowrap flex items-center" data-cat="spa">Body & Head Spa</button>
+      <button onclick="filterSalonCategory('bridal')" class="salon-cat-btn min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-amber-500 transition-all whitespace-nowrap flex items-center" data-cat="bridal">Bridal & Occasion</button>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <main class="max-w-4xl mx-auto px-4 mb-10">
+    <div id="salon-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- Injected via JS -->
+    </div>
+  </main>
+
+  <script>
+    const salonServices = [
+      {
+        id: 1,
+        category: 'hair',
+        title: 'Couture Haircut, Wash & Blowout',
+        tag: 'Bestseller',
+        duration: '45 mins',
+        price: 899,
+        desc: 'Consultation with Senior Stylist, deep scalp detox wash, personalized precision haircut, and salon volume blowout.',
+        image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 2,
+        category: 'skin',
+        title: '7-Step Medical Grade Hydrafacial',
+        tag: 'Trending Glow',
+        duration: '60 mins',
+        price: 1999,
+        desc: 'Deep vortex pore extraction, gentle glycolic peel, intense hyaluronic hydration infusion, and antioxidant LED therapy.',
+        image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 3,
+        category: 'hair',
+        title: 'Moroccan Argan Keratin Smoothing',
+        tag: 'Frizz-Free',
+        duration: '120 mins',
+        price: 2499,
+        desc: 'Formaldehyde-free organic smoothing treatment. Locks in mirror-like shine and keeps hair sleek for up to 4 months.',
+        image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 4,
+        category: 'spa',
+        title: 'Ayurvedic Ksheeradhara Scalp & Head Spa',
+        tag: 'Deep Relaxation',
+        duration: '50 mins',
+        price: 899,
+        desc: 'Warm medicated herbal oil infusion, pressure-point marma scalp massage, and steam therapy to combat stress and hair fall.',
+        image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 5,
+        category: 'bridal',
+        title: 'Pre-Occasion HD Glow & Radiance Ritual',
+        tag: 'Signature Event',
+        duration: '90 mins',
+        price: 2999,
+        desc: 'Full body de-tan exfoliation, micro-polish, diamond glow face pack, and collagen eye rescue. Flawless under party lights.',
+        image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 6,
+        category: 'spa',
+        title: 'Deluxe Rose & Shea Butter Mani-Pedi',
+        tag: 'Nail Lounge',
+        duration: '60 mins',
+        price: 1399,
+        desc: 'Dead sea salt soak, organic walnut cuticle scrub, deep shea butter massage, and OPI gel shine finish.',
+        image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&auto=format&fit=crop&q=80'
+      }
+    ];
+
+    function renderSalonServices(items) {
+      const grid = document.getElementById('salon-grid');
+      grid.innerHTML = items.map(s => `
+        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm hover:shadow-md hover:border-amber-400 transition-all p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                ${s.tag}
+              </span>
+              <span class="text-xs text-stone-500 font-medium">⏱️ ${s.duration}</span>
+            </div>
+            <h4 class="font-serif text-lg font-bold text-slate-900 leading-snug mb-1">${s.title}</h4>
+            <p class="text-xs text-stone-600 leading-relaxed mb-4">${s.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-stone-400 font-medium">Fee:</span>
+              <span class="font-mono font-bold text-slate-900 text-base ml-1">₹${s.price}</span>
+            </div>
+            <button onclick="openBookingModal('${s.title}', ${s.price})" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition active:scale-95">
+              Book Slot →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterSalonCategory(cat) {
+      document.querySelectorAll('.salon-cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "salon-cat-btn active min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-600 text-white shadow-sm transition-all whitespace-nowrap flex items-center";
+        } else {
+          btn.className = "salon-cat-btn min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-amber-500 transition-all whitespace-nowrap flex items-center";
+        }
+      });
+
+      if (cat === 'all') {
+        renderSalonServices(salonServices);
+      } else {
+        renderSalonServices(salonServices.filter(s => s.category === cat));
+      }
+    }
+
+    renderSalonServices(salonServices);
+  </script>
 </body>
 </html>
