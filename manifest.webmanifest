@@ -1,0 +1,36 @@
+{
+  "name": "QuickBiz Web Studio",
+  "short_name": "QuickBiz",
+  "description": "High-performance, mobile-first WhatsApp commerce & booking solutions by Priyanka Kumari.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF9F6",
+  "theme_color": "#0F766E",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Velvet & Whisk Bakery",
+      "short_name": "Bakery",
+      "url": "./bakery-demo.html"
+    },
+    {
+      "name": "Apex Care Dental",
+      "short_name": "Dental",
+      "url": "./clinic-demo.html"
+    },
+    {
+      "name": "Aura Luxe Salon",
+      "short_name": "Salon",
+      "url": "./salon-demo.html"
+    }
+  ]
+}
