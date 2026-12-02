@@ -60,4 +60,12 @@
   if (!navigator.onLine) {
     showBanner('Offline mode: cached menu & preview available', '#141413', '#FDE68A', 0);
   }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Ignore registration error on unsupported origins (e.g., file://)
+      });
+    });
+  }
 })();
