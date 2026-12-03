@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   './manifest.webmanifest',
   './offline-status.js',
   './assets/bakery-showcase.jpg',
+  './assets/bakery-floral-cake.jpg',
   './assets/clinic-showcase.jpg',
   './assets/salon-showcase.jpg',
   './assets/clinic-checkup.jpg',
