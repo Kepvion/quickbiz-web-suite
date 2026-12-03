@@ -218,37 +218,42 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         
         <!-- Prototype 1: Bakery -->
-        <div class="bg-surface-card rounded-3xl p-7 sm:p-8 border border-stone-200/80 shadow-subtle flex flex-col justify-between hover:shadow-elevated transition-shadow duration-300">
+        <div class="bg-surface-card rounded-3xl overflow-hidden border border-stone-200/80 shadow-subtle flex flex-col justify-between hover:shadow-elevated transition-shadow duration-300 group">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="inline-block bg-rose-50 text-rose-800 text-xs font-semibold px-3 py-1 rounded-full border border-rose-100">
-                Artisanal Food & Custom Bakery
-              </span>
-              <span class="text-xs text-ink-faint font-mono">bakery-demo.html</span>
+            <div class="relative h-48 overflow-hidden bg-stone-100">
+              <img src="./assets/bakery-showcase.jpg" alt="Velvet & Whisk Bakehouse custom cakes showcase" loading="lazy" decoding="async" width="640" height="360" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
-
-            <h3 class="font-serif text-2xl font-bold text-ink mb-2">Velvet & Whisk Bakehouse</h3>
-            <p class="text-ink-muted text-sm leading-relaxed mb-6 font-light">
-              Interactive menu with dynamic cake weight selection (0.5kg, 1kg, 1.5kg), flavor customization, eggless dietary toggle, custom cake message inscription, and a 1-tap WhatsApp checkout that automatically structures the order spec for the kitchen.
-            </p>
-
-            <div class="space-y-2.5 mb-8 text-xs text-ink-muted">
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
-                <span>Real-time price calculation based on size & premium additions</span>
+            <div class="p-7 sm:p-8 pb-0">
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-block bg-rose-50 text-rose-800 text-xs font-semibold px-3 py-1 rounded-full border border-rose-100">
+                  Artisanal Food & Custom Bakery
+                </span>
+                <span class="text-xs text-ink-faint font-mono">bakery-demo.html</span>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
-                <span>Delivery slot and area selection eliminates back-and-forth messaging</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
-                <span>Mobile-optimized touch drawer for effortless ordering</span>
+
+              <h3 class="font-serif text-2xl font-bold text-ink mb-2">Velvet & Whisk Bakehouse</h3>
+              <p class="text-ink-muted text-sm leading-relaxed mb-6 font-light">
+                Interactive menu with dynamic cake weight selection (0.5kg, 1kg, 1.5kg), flavor customization, eggless dietary toggle, custom cake message inscription, and a 1-tap WhatsApp checkout that automatically structures the order spec for the kitchen.
+              </p>
+
+              <div class="space-y-2.5 mb-8 text-xs text-ink-muted">
+                <div class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
+                  <span>Real-time price calculation based on size & premium additions</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
+                  <span>Delivery slot and area selection eliminates back-and-forth messaging</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
+                  <span>Mobile-optimized touch drawer for effortless ordering</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center gap-3 pt-6 border-t border-stone-100">
+          <div class="flex items-center gap-3 p-7 sm:p-8 pt-6 border-t border-stone-100">
             <a href="./bakery-demo.html" target="_blank" class="flex-1 bg-ink hover:bg-black text-surface-card font-semibold text-center py-3 px-4 rounded-xl text-sm transition">
               Launch Bakery Demo ↗
             </a>
@@ -259,37 +264,42 @@
         </div>
 
         <!-- Prototype 2: Clinic -->
-        <div class="bg-surface-card rounded-3xl p-7 sm:p-8 border border-stone-200/80 shadow-subtle flex flex-col justify-between hover:shadow-elevated transition-shadow duration-300">
+        <div class="bg-surface-card rounded-3xl overflow-hidden border border-stone-200/80 shadow-subtle flex flex-col justify-between hover:shadow-elevated transition-shadow duration-300 group">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="inline-block bg-sky-50 text-sky-800 text-xs font-semibold px-3 py-1 rounded-full border border-sky-100">
-                Healthcare & Dental Clinic
-              </span>
-              <span class="text-xs text-ink-faint font-mono">clinic-demo.html</span>
+            <div class="relative h-48 overflow-hidden bg-stone-100">
+              <img src="./assets/clinic-showcase.jpg" alt="Apex Care Dental modern clinic interior" loading="lazy" decoding="async" width="640" height="360" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
-
-            <h3 class="font-serif text-2xl font-bold text-ink mb-2">Apex Care Dental & Polyclinic</h3>
-            <p class="text-ink-muted text-sm leading-relaxed mb-6 font-light">
-              Appointment scheduling portal designed for medical practices. Patients select treatments (Root canal, cleaning, aligners, implants), pick their preferred doctor, choose a morning or evening time slot, and confirm directly on the clinic's WhatsApp helpline.
-            </p>
-
-            <div class="space-y-2.5 mb-8 text-xs text-ink-muted">
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
-                <span>Specialist selection (Orthodontist, Implantologist) with experience metrics</span>
+            <div class="p-7 sm:p-8 pb-0">
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-block bg-sky-50 text-sky-800 text-xs font-semibold px-3 py-1 rounded-full border border-sky-100">
+                  Healthcare & Dental Clinic
+                </span>
+                <span class="text-xs text-ink-faint font-mono">clinic-demo.html</span>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
-                <span>Zero login or app download required for patients</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
-                <span>Structured appointment token format delivered straight to clinic desk</span>
+
+              <h3 class="font-serif text-2xl font-bold text-ink mb-2">Apex Care Dental & Polyclinic</h3>
+              <p class="text-ink-muted text-sm leading-relaxed mb-6 font-light">
+                Appointment scheduling portal designed for medical practices. Patients select treatments (Root canal, cleaning, aligners, implants), pick their preferred doctor, choose a morning or evening time slot, and confirm directly on the clinic's WhatsApp helpline.
+              </p>
+
+              <div class="space-y-2.5 mb-8 text-xs text-ink-muted">
+                <div class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
+                  <span>Specialist selection (Orthodontist, Implantologist) with experience metrics</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
+                  <span>Zero login or app download required for patients</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
+                  <span>Structured appointment token format delivered straight to clinic desk</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center gap-3 pt-6 border-t border-stone-100">
+          <div class="flex items-center gap-3 p-7 sm:p-8 pt-6 border-t border-stone-100">
             <a href="./clinic-demo.html" target="_blank" class="flex-1 bg-ink hover:bg-black text-surface-card font-semibold text-center py-3 px-4 rounded-xl text-sm transition">
               Launch Clinic Demo ↗
             </a>
@@ -300,37 +310,42 @@
         </div>
 
         <!-- Prototype 3: Salon & Wellness -->
-        <div class="bg-surface-card rounded-3xl p-7 sm:p-8 border border-stone-200/80 shadow-subtle flex flex-col justify-between hover:shadow-elevated transition-shadow duration-300">
+        <div class="bg-surface-card rounded-3xl overflow-hidden border border-stone-200/80 shadow-subtle flex flex-col justify-between hover:shadow-elevated transition-shadow duration-300 group">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="inline-block bg-amber-50 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full border border-amber-100">
-                Luxury Salon & Wellness Spa
-              </span>
-              <span class="text-xs text-ink-faint font-mono">salon-demo.html</span>
+            <div class="relative h-48 overflow-hidden bg-stone-100">
+              <img src="./assets/salon-showcase.jpg" alt="Aura Luxe Salon and Wellness Spa interior" loading="lazy" decoding="async" width="640" height="360" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
-
-            <h3 class="font-serif text-2xl font-bold text-ink mb-2">Aura Luxe Salon & Spa</h3>
-            <p class="text-ink-muted text-sm leading-relaxed mb-6 font-light">
-              Grooming and wellness reservation portal. Clients explore precision haircuts, hydrafacial therapies, and head spa rituals, select their favorite stylist, pick morning/evening slots, and lock in reservations directly on WhatsApp.
-            </p>
-
-            <div class="space-y-2.5 mb-8 text-xs text-ink-muted">
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
-                <span>Category filter: Hair, Hydrafacials, Mani-Pedi & Bridal</span>
+            <div class="p-7 sm:p-8 pb-0">
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-block bg-amber-50 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full border border-amber-100">
+                  Luxury Salon & Wellness Spa
+                </span>
+                <span class="text-xs text-ink-faint font-mono">salon-demo.html</span>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
-                <span>Senior stylist selection (Meera Kapoor, Sameer Khan)</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
-                <span>Instant formatted session confirmation on salon phone</span>
+
+              <h3 class="font-serif text-2xl font-bold text-ink mb-2">Aura Luxe Salon & Spa</h3>
+              <p class="text-ink-muted text-sm leading-relaxed mb-6 font-light">
+                Grooming and wellness reservation portal. Clients explore precision haircuts, hydrafacial therapies, and head spa rituals, select their favorite stylist, pick morning/evening slots, and lock in reservations directly on WhatsApp.
+              </p>
+
+              <div class="space-y-2.5 mb-8 text-xs text-ink-muted">
+                <div class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
+                  <span>Category filter: Hair, Hydrafacials, Mani-Pedi & Bridal</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
+                  <span>Senior stylist selection (Meera Kapoor, Sameer Khan)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald"></span>
+                  <span>Instant formatted session confirmation on salon phone</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center gap-3 pt-6 border-t border-stone-100">
+          <div class="flex items-center gap-3 p-7 sm:p-8 pt-6 border-t border-stone-100">
             <a href="./salon-demo.html" target="_blank" class="flex-1 bg-ink hover:bg-black text-surface-card font-semibold text-center py-3 px-4 rounded-xl text-sm transition">
               Launch Salon Demo ↗
             </a>
