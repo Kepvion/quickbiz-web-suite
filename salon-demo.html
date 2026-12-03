@@ -89,12 +89,12 @@
 
   <!-- Hero Section -->
   <section class="max-w-4xl mx-auto px-4 pt-6 pb-6">
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-luxe-900 via-amber-950 to-stone-900 text-white p-6 sm:p-10 shadow-xl">
-      <div class="relative z-10 max-w-lg">
-        <span class="inline-block bg-amber-400 text-amber-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-luxe-900 via-amber-950 to-stone-900 text-white shadow-xl grid grid-cols-1 md:grid-cols-5">
+      <div class="relative z-10 p-6 sm:p-10 md:col-span-3 flex flex-col justify-center">
+        <span class="inline-block bg-amber-400 text-amber-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3 w-fit">
           Luxury Grooming & Self-Care
         </span>
-        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-3">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight mb-3">
           Effortless Style. Pure Radiance.
         </h2>
         <p class="text-amber-100 text-xs sm:text-sm mb-6 leading-relaxed">
@@ -107,6 +107,10 @@
           <span>•</span>
           <span>💇 Master Stylists Only</span>
         </div>
+      </div>
+      <div class="relative h-48 md:h-auto md:col-span-2 overflow-hidden">
+        <img src="./assets/salon-showcase.jpg" alt="Aura Luxe Salon and Spa interior" decoding="async" width="640" height="480" class="w-full h-full object-cover opacity-90">
+        <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-luxe-900/75 via-luxe-900/20 to-transparent"></div>
       </div>
     </div>
   </section>
@@ -143,9 +147,7 @@
     
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
       <div class="bg-white p-4 rounded-2xl border border-stone-200/90 shadow-sm flex items-start gap-3.5">
-        <div class="w-13 h-13 rounded-2xl bg-gradient-to-tr from-amber-700 to-yellow-600 text-white font-serif font-bold text-lg flex items-center justify-center shrink-0 p-3 shadow-sm">
-          MK
-        </div>
+        <img src="./assets/stylist-meera.jpg" alt="Meera Kapoor" loading="lazy" decoding="async" width="56" height="56" class="w-14 h-14 rounded-2xl object-cover object-top shrink-0 shadow-sm border border-amber-100">
         <div>
           <div class="flex items-center gap-1.5">
             <h4 class="font-bold text-slate-900 text-sm">Meera Kapoor</h4>
@@ -161,9 +163,7 @@
       </div>
 
       <div class="bg-white p-4 rounded-2xl border border-stone-200/90 shadow-sm flex items-start gap-3.5">
-        <div class="w-13 h-13 rounded-2xl bg-gradient-to-tr from-stone-800 to-stone-600 text-white font-serif font-bold text-lg flex items-center justify-center shrink-0 p-3 shadow-sm">
-          SK
-        </div>
+        <img src="./assets/stylist-sameer.jpg" alt="Sameer Khan" loading="lazy" decoding="async" width="56" height="56" class="w-14 h-14 rounded-2xl object-cover object-top shrink-0 shadow-sm border border-stone-200">
         <div>
           <div class="flex items-center gap-1.5">
             <h4 class="font-bold text-slate-900 text-sm">Sameer Khan</h4>
@@ -186,12 +186,15 @@
       <div class="w-12 h-1.5 bg-stone-200 rounded-full mx-auto mb-3 sm:hidden"></div>
       <button onclick="closeBookingModal()" aria-label="Close booking modal" class="absolute top-4 right-4 text-stone-400 hover:text-stone-700 bg-stone-100 rounded-full w-10 h-10 flex items-center justify-center font-bold text-base active:scale-95 transition">✕</button>
 
-      <div class="mb-4 border-b pb-3">
-        <span class="inline-block bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">
-          Instant WhatsApp Reservation
-        </span>
-        <h3 id="salon-modal-title" class="font-serif text-lg font-bold text-slate-900">Book Your Salon Session</h3>
-        <p class="text-xs text-stone-500" id="modal-service-display">Selected: Couture Haircut (₹899)</p>
+      <div class="flex items-center gap-3 mb-4 border-b pb-3">
+        <img id="salon-modal-img" src="./assets/salon-showcase.jpg" alt="Salon Service" width="56" height="56" decoding="async" class="w-14 h-14 rounded-xl object-cover shadow-sm shrink-0">
+        <div>
+          <span class="inline-block bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">
+            Instant WhatsApp Reservation
+          </span>
+          <h3 id="salon-modal-title" class="font-serif text-lg font-bold text-slate-900 leading-tight">Book Your Salon Session</h3>
+          <p class="text-xs text-stone-500" id="modal-service-display">Selected: Couture Haircut (₹899)</p>
+        </div>
       </div>
 
       <form id="salon-form" onsubmit="handleSalonBookingSubmit(event)" class="space-y-3.5 text-sm">
@@ -401,6 +404,16 @@
     let selectedServiceTitle = 'Couture Haircut, Wash & Blowout';
     let selectedServiceFee = 899;
 
+    function updateModalServicePreview(title) {
+      const matched = salonServices.find(s => s.title === title);
+      const imgEl = document.getElementById('salon-modal-img');
+      if (imgEl) {
+        imgEl.src = matched ? matched.image : './assets/salon-showcase.jpg';
+        imgEl.alt = matched ? matched.title : 'Aura Luxe Salon Service';
+      }
+      document.getElementById('modal-service-display').innerText = `Selected: ${selectedServiceTitle} (₹${selectedServiceFee})`;
+    }
+
     function openBookingModal(serviceTitle, fee) {
       if (serviceTitle) {
         selectedServiceTitle = serviceTitle;
@@ -413,7 +426,7 @@
           }
         }
       }
-      document.getElementById('modal-service-display').innerText = `Selected: ${selectedServiceTitle} (₹${selectedServiceFee})`;
+      updateModalServicePreview(selectedServiceTitle);
       document.getElementById('salon-modal').classList.remove('hidden');
     }
 
@@ -426,7 +439,7 @@
       const opt = select.options[select.selectedIndex];
       selectedServiceTitle = opt.value;
       selectedServiceFee = opt.getAttribute('data-price') || 899;
-      document.getElementById('modal-service-display').innerText = `Selected: ${selectedServiceTitle} (₹${selectedServiceFee})`;
+      updateModalServicePreview(selectedServiceTitle);
     }
 
     function handleSalonBookingSubmit(e) {
