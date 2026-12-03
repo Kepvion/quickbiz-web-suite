@@ -88,9 +88,9 @@
 
   <!-- Hero Section -->
   <section class="max-w-4xl mx-auto px-4 pt-6 pb-6">
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-med-900 via-med-800 to-cyan-900 text-white p-6 sm:p-10 shadow-xl">
-      <div class="relative z-10 max-w-lg">
-        <div class="inline-flex items-center gap-1.5 bg-sky-400/20 border border-sky-400/30 text-sky-200 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-med-900 via-med-800 to-cyan-900 text-white shadow-xl grid grid-cols-1 md:grid-cols-5">
+      <div class="relative z-10 p-6 sm:p-10 md:col-span-3 flex flex-col justify-center">
+        <div class="inline-flex items-center gap-1.5 bg-sky-400/20 border border-sky-400/30 text-sky-200 text-xs font-semibold px-3 py-1 rounded-full mb-3 w-fit">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>Doctors Available Today</span>
         </div>
@@ -110,6 +110,10 @@
             <span>🛡️ 100% Sterilized Clinic</span>
           </div>
         </div>
+      </div>
+      <div class="relative h-48 md:h-auto md:col-span-2 overflow-hidden">
+        <img src="./assets/clinic-showcase.jpg" alt="Apex Care Dental modern clinical suite" decoding="async" width="640" height="480" class="w-full h-full object-cover opacity-90">
+        <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-med-900/70 via-med-900/20 to-transparent"></div>
       </div>
     </div>
   </section>
@@ -146,63 +150,83 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <!-- Service 1 -->
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-med-500 transition shadow-sm flex flex-col justify-between">
+      <div class="bg-white rounded-2xl border border-slate-200 hover:border-med-500 transition shadow-sm overflow-hidden flex flex-col justify-between group">
         <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-med-600 bg-med-50 px-2.5 py-1 rounded-full">Routine Care</span>
-            <span class="text-sm font-bold text-slate-900">₹499 <span class="text-xs text-slate-400 font-normal line-through">₹800</span></span>
+          <div class="relative h-40 overflow-hidden bg-slate-100">
+            <img src="./assets/clinic-checkup.jpg" alt="Comprehensive Dental Checkup & Digital X-Ray" loading="lazy" decoding="async" width="600" height="360" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 left-3 text-xs font-bold text-med-700 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">Routine Care</span>
+            <span class="absolute top-3 right-3 text-xs font-bold text-slate-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">₹499 <span class="text-[11px] text-slate-400 font-normal line-through">₹800</span></span>
           </div>
-          <h4 class="font-bold text-slate-900 text-base mb-1">Comprehensive Dental Checkup & Digital X-Ray</h4>
-          <p class="text-xs text-slate-600 mb-4">Full mouth intraoral camera scan, bite analysis, and digital RVG X-ray with Senior Dentist.</p>
+          <div class="p-5 pb-2">
+            <h4 class="font-bold text-slate-900 text-base mb-1">Comprehensive Dental Checkup & Digital X-Ray</h4>
+            <p class="text-xs text-slate-600 mb-3">Full mouth intraoral camera scan, bite analysis, and digital RVG X-ray with Senior Dentist.</p>
+          </div>
         </div>
-        <button onclick="openBookingModal('Dental Checkup & X-Ray')" class="w-full bg-slate-100 hover:bg-med-600 hover:text-white text-slate-800 font-bold py-2 rounded-xl text-xs transition">
-          Book Appointment →
-        </button>
+        <div class="px-5 pb-5">
+          <button onclick="openBookingModal('Dental Checkup & X-Ray')" class="w-full bg-slate-100 hover:bg-med-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl text-xs transition">
+            Book Appointment →
+          </button>
+        </div>
       </div>
 
       <!-- Service 2 -->
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-med-500 transition shadow-sm flex flex-col justify-between">
+      <div class="bg-white rounded-2xl border border-slate-200 hover:border-med-500 transition shadow-sm overflow-hidden flex flex-col justify-between group">
         <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-full">Cosmetic</span>
-            <span class="text-sm font-bold text-slate-900">From ₹1,499</span>
+          <div class="relative h-40 overflow-hidden bg-slate-100">
+            <img src="./assets/clinic-cleaning.jpg" alt="Ultrasonic Teeth Cleaning & Polishing" loading="lazy" decoding="async" width="600" height="360" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 left-3 text-xs font-bold text-purple-700 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">Cosmetic</span>
+            <span class="absolute top-3 right-3 text-xs font-bold text-slate-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">From ₹1,499</span>
           </div>
-          <h4 class="font-bold text-slate-900 text-base mb-1">Ultrasonic Teeth Cleaning & Polishing</h4>
-          <p class="text-xs text-slate-600 mb-4">Removes tough tea/coffee stains, plaque, and tartar. Protects gums and brightens smile.</p>
+          <div class="p-5 pb-2">
+            <h4 class="font-bold text-slate-900 text-base mb-1">Ultrasonic Teeth Cleaning & Polishing</h4>
+            <p class="text-xs text-slate-600 mb-3">Removes tough tea/coffee stains, plaque, and tartar. Protects gums and brightens smile.</p>
+          </div>
         </div>
-        <button onclick="openBookingModal('Teeth Cleaning & Polishing')" class="w-full bg-slate-100 hover:bg-med-600 hover:text-white text-slate-800 font-bold py-2 rounded-xl text-xs transition">
-          Book Appointment →
-        </button>
+        <div class="px-5 pb-5">
+          <button onclick="openBookingModal('Teeth Cleaning & Polishing')" class="w-full bg-slate-100 hover:bg-med-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl text-xs transition">
+            Book Appointment →
+          </button>
+        </div>
       </div>
 
       <!-- Service 3 -->
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-med-500 transition shadow-sm flex flex-col justify-between">
+      <div class="bg-white rounded-2xl border border-slate-200 hover:border-med-500 transition shadow-sm overflow-hidden flex flex-col justify-between group">
         <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Single Sitting</span>
-            <span class="text-sm font-bold text-slate-900">From ₹2,800</span>
+          <div class="relative h-40 overflow-hidden bg-slate-100">
+            <img src="./assets/clinic-rct.jpg" alt="Rotary Root Canal Treatment (RCT)" loading="lazy" decoding="async" width="600" height="360" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 left-3 text-xs font-bold text-emerald-700 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">Single Sitting</span>
+            <span class="absolute top-3 right-3 text-xs font-bold text-slate-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">From ₹2,800</span>
           </div>
-          <h4 class="font-bold text-slate-900 text-base mb-1">Rotary Root Canal Treatment (RCT)</h4>
-          <p class="text-xs text-slate-600 mb-4">Painless, single-visit rotary endodontics with 3D apex locator precision. Save your natural tooth.</p>
+          <div class="p-5 pb-2">
+            <h4 class="font-bold text-slate-900 text-base mb-1">Rotary Root Canal Treatment (RCT)</h4>
+            <p class="text-xs text-slate-600 mb-3">Painless, single-visit rotary endodontics with 3D apex locator precision. Save your natural tooth.</p>
+          </div>
         </div>
-        <button onclick="openBookingModal('Root Canal Treatment (RCT)')" class="w-full bg-slate-100 hover:bg-med-600 hover:text-white text-slate-800 font-bold py-2 rounded-xl text-xs transition">
-          Book Appointment →
-        </button>
+        <div class="px-5 pb-5">
+          <button onclick="openBookingModal('Root Canal Treatment (RCT)')" class="w-full bg-slate-100 hover:bg-med-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl text-xs transition">
+            Book Appointment →
+          </button>
+        </div>
       </div>
 
       <!-- Service 4 -->
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-med-500 transition shadow-sm flex flex-col justify-between">
+      <div class="bg-white rounded-2xl border border-slate-200 hover:border-med-500 transition shadow-sm overflow-hidden flex flex-col justify-between group">
         <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">Specialist</span>
-            <span class="text-sm font-bold text-slate-900">Free Assessment</span>
+          <div class="relative h-40 overflow-hidden bg-slate-100">
+            <img src="./assets/clinic-aligners.jpg" alt="Invisible Clear Aligners & Braces" loading="lazy" decoding="async" width="600" height="360" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 left-3 text-xs font-bold text-amber-700 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">Specialist</span>
+            <span class="absolute top-3 right-3 text-xs font-bold text-slate-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">Free Assessment</span>
           </div>
-          <h4 class="font-bold text-slate-900 text-base mb-1">Invisible Clear Aligners & Braces</h4>
-          <p class="text-xs text-slate-600 mb-4">Straighten crooked teeth discreetly with custom 3D aligners. Consultation by Orthodontist.</p>
+          <div class="p-5 pb-2">
+            <h4 class="font-bold text-slate-900 text-base mb-1">Invisible Clear Aligners & Braces</h4>
+            <p class="text-xs text-slate-600 mb-3">Straighten crooked teeth discreetly with custom 3D aligners. Consultation by Orthodontist.</p>
+          </div>
         </div>
-        <button onclick="openBookingModal('Invisible Clear Aligners')" class="w-full bg-slate-100 hover:bg-med-600 hover:text-white text-slate-800 font-bold py-2 rounded-xl text-xs transition">
-          Book Appointment →
-        </button>
+        <div class="px-5 pb-5">
+          <button onclick="openBookingModal('Invisible Clear Aligners')" class="w-full bg-slate-100 hover:bg-med-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl text-xs transition">
+            Book Appointment →
+          </button>
+        </div>
       </div>
     </div>
   </section>
