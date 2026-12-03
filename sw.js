@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quickbiz-shell-v1';
+const CACHE_NAME = 'quickbiz-shell-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,18 @@ const CORE_ASSETS = [
   './salon-demo.html',
   './favicon.svg',
   './manifest.webmanifest',
-  './offline-status.js'
+  './offline-status.js',
+  './assets/bakery-showcase.jpg',
+  './assets/clinic-showcase.jpg',
+  './assets/salon-showcase.jpg',
+  './assets/clinic-checkup.jpg',
+  './assets/clinic-cleaning.jpg',
+  './assets/clinic-rct.jpg',
+  './assets/clinic-aligners.jpg',
+  './assets/doctor-anuradha.jpg',
+  './assets/doctor-rajesh.jpg',
+  './assets/stylist-meera.jpg',
+  './assets/stylist-sameer.jpg'
 ];
 
 self.addEventListener('install', (event) => {
