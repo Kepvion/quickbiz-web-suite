@@ -446,19 +446,21 @@
       e.preventDefault();
       const service = selectedServiceTitle;
       const fee = selectedServiceFee;
-      const stylist = document.querySelector('input[name="stylist"]:checked').value;
+      const stylistInput = document.querySelector('input[name="stylist"]:checked');
+      const stylist = stylistInput ? stylistInput.value : 'Any Available Stylist';
       const date = document.getElementById('salon-date').value;
-      const slot = document.querySelector('input[name="salon-slot"]:checked').value;
+      const slotInput = document.querySelector('input[name="salon-slot"]:checked');
+      const slot = slotInput ? slotInput.value : 'Morning Slot';
       const name = document.getElementById('client-name').value;
       const phone = document.getElementById('client-phone').value;
 
-      const text = `*NEW SALON APPOINTMENT - Aura Luxe*%0A--------------------------------%0A*Client:* ${encodeURIComponent(name)} (${encodeURIComponent(phone)})%0A*Service:* ${encodeURIComponent(service)} (₹${fee})%0A*Stylist:* ${encodeURIComponent(stylist)}%0A*Date:* ${date}%0A*Slot:* ${encodeURIComponent(slot)}%0A--------------------------------%0APlease confirm salon slot and stylist availability!`;
+      const text = `*NEW SALON APPOINTMENT - Aura Luxe*%0A--------------------------------%0A*Client:* ${encodeURIComponent(name)} (${encodeURIComponent(phone)})%0A*Service:* ${encodeURIComponent(service)} (₹${encodeURIComponent(fee)})%0A*Stylist:* ${encodeURIComponent(stylist)}%0A*Date:* ${encodeURIComponent(date)}%0A*Slot:* ${encodeURIComponent(slot)}%0A--------------------------------%0APlease confirm salon slot and stylist availability!`;
 
       // Salon WhatsApp Number (e.g. 919552593022)
       const salonNumber = '919552593022';
       const waUrl = `https://wa.me/${salonNumber}?text=${text}`;
 
-      window.open(waUrl, '_blank');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
       closeBookingModal();
     }
 

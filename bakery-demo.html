@@ -286,7 +286,7 @@
         <p class="text-xs text-gray-500">Craving something custom?</p>
         <p class="text-xs font-bold text-gray-800">Share your reference image with chef</p>
       </div>
-      <a href="https://wa.me/919686801390?text=Hi%20Velvet%20%26%20Whisk!%20I%20have%20a%20custom%20cake%20reference%20photo%20I%20would%20like%20a%20quote%20for." target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full flex items-center gap-1.5 shadow-sm">
+      <a href="https://wa.me/919686801390?text=Hi%20Velvet%20%26%20Whisk!%20I%20have%20a%20custom%20cake%20reference%20photo%20I%20would%20like%20a%20quote%20for." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full flex items-center gap-1.5 shadow-sm">
         <span>Chat on WhatsApp</span>
       </a>
     </div>
@@ -458,13 +458,13 @@
       const loc = document.getElementById('cust-loc').value;
 
       // Clean WhatsApp message formatting
-      const text = `*NEW CAKE ORDER - Velvet %26 Whisk*%0A--------------------------------%0A*Customer:* ${encodeURIComponent(name)}%0A*Item:* ${encodeURIComponent(selectedProduct.title)}%0A*Quantity:* ${currentQuantity}%0A*Weight:* ${weight} kg%0A*Preference:* ${encodeURIComponent(isEggless)}%0A*Flavor/Base:* ${encodeURIComponent(flavor)}%0A*Message on Cake:* "${encodeURIComponent(msg)}"%0A*Date:* ${date} (${encodeURIComponent(slot)})%0A*Delivery Area:* ${encodeURIComponent(loc)}%0A*Estimated Total:* ₹${total}%0A--------------------------------%0APlease confirm kitchen availability and UPI payment details!`;
+      const text = `*NEW CAKE ORDER - Velvet %26 Whisk*%0A--------------------------------%0A*Customer:* ${encodeURIComponent(name)}%0A*Item:* ${encodeURIComponent(selectedProduct.title)}%0A*Quantity:* ${encodeURIComponent(currentQuantity)}%0A*Weight:* ${encodeURIComponent(weight)} kg%0A*Preference:* ${encodeURIComponent(isEggless)}%0A*Flavor/Base:* ${encodeURIComponent(flavor)}%0A*Message on Cake:* "${encodeURIComponent(msg)}"%0A*Date:* ${encodeURIComponent(date)} (${encodeURIComponent(slot)})%0A*Delivery Area:* ${encodeURIComponent(loc)}%0A*Estimated Total:* ₹${encodeURIComponent(total)}%0A--------------------------------%0APlease confirm kitchen availability and UPI payment details!`;
 
       // Baker WhatsApp Number (Replace with client's actual number, e.g. 919686801390)
       const bakerWhatsAppNumber = '919686801390';
       const waUrl = `https://wa.me/${bakerWhatsAppNumber}?text=${text}`;
 
-      window.open(waUrl, '_blank');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
       closeModal();
     }
 

@@ -444,13 +444,13 @@
       const age = document.getElementById('patient-age').value;
       const notes = document.getElementById('patient-notes').value || 'None';
 
-      const text = `*NEW DENTAL APPOINTMENT REQUEST*%0A--------------------------------%0A*Patient Name:* ${encodeURIComponent(name)} (${age} yrs)%0A*Treatment:* ${encodeURIComponent(service)}%0A*Preferred Doctor:* ${encodeURIComponent(doctor)}%0A*Date:* ${date}%0A*Slot:* ${encodeURIComponent(slot)}%0A*Symptoms/Notes:* ${encodeURIComponent(notes)}%0A--------------------------------%0APlease confirm the appointment token and clinic address!`;
+      const text = `*NEW DENTAL APPOINTMENT REQUEST*%0A--------------------------------%0A*Patient Name:* ${encodeURIComponent(name)} (${encodeURIComponent(age)} yrs)%0A*Treatment:* ${encodeURIComponent(service)}%0A*Preferred Doctor:* ${encodeURIComponent(doctor)}%0A*Date:* ${encodeURIComponent(date)}%0A*Slot:* ${encodeURIComponent(slot)}%0A*Symptoms/Notes:* ${encodeURIComponent(notes)}%0A--------------------------------%0APlease confirm the appointment token and clinic address!`;
 
       // Clinic WhatsApp Number (e.g. +91 99907 22422 or client's phone)
       const clinicNumber = '919990722422';
       const waUrl = `https://wa.me/${clinicNumber}?text=${text}`;
 
-      window.open(waUrl, '_blank');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
       closeBookingModal();
     }
 
