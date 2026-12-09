@@ -4,6 +4,7 @@
  */
 (function () {
   let bannerEl = null;
+  let hideTimer = null;
 
   function ensureBanner() {
     if (bannerEl) return bannerEl;
@@ -33,6 +34,10 @@
 
   function showBanner(message, bgColor, textColor, autoHideMs) {
     const el = ensureBanner();
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+      hideTimer = null;
+    }
     el.textContent = message;
     el.style.backgroundColor = bgColor;
     el.style.color = textColor;
@@ -40,11 +45,12 @@
     el.style.transform = 'translateX(-50%) translateY(0)';
 
     if (autoHideMs > 0) {
-      setTimeout(() => {
+      hideTimer = setTimeout(() => {
         if (navigator.onLine) {
           el.style.opacity = '0';
           el.style.transform = 'translateX(-50%) translateY(-16px)';
         }
+        hideTimer = null;
       }, autoHideMs);
     }
   }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quickbiz-shell-v2';
+const CACHE_NAME = 'quickbiz-shell-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -46,7 +46,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Stale-while-revalidate for same-origin static assets
+  // Stale-while-revalidate for same-origin static assets with offline HTML fallback
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
@@ -57,7 +57,13 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => cached);
+        .catch(() => {
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return Response.error();
+        });
 
       return cached || networkFetch;
     })
