@@ -181,7 +181,7 @@
   </section>
 
   <!-- Interactive Booking Drawer -->
-  <div id="salon-modal" role="dialog" aria-modal="true" aria-labelledby="salon-modal-title" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="salon-modal" role="dialog" aria-modal="true" aria-labelledby="salon-modal-title" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl relative animate-in fade-in slide-in-from-bottom-4 duration-200">
       <div class="w-12 h-1.5 bg-stone-200 rounded-full mx-auto mb-3 sm:hidden"></div>
       <button onclick="closeBookingModal()" aria-label="Close booking modal" class="absolute top-4 right-4 text-stone-400 hover:text-stone-700 bg-stone-100 rounded-full w-10 h-10 flex items-center justify-center font-bold text-base active:scale-95 transition">✕</button>
@@ -414,6 +414,15 @@
       document.getElementById('modal-service-display').innerText = `Selected: ${selectedServiceTitle} (₹${selectedServiceFee})`;
     }
 
+    const salonModal = document.getElementById('salon-modal');
+
+    function formatLocalDate(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
     function openBookingModal(serviceTitle, fee) {
       if (serviceTitle) {
         selectedServiceTitle = serviceTitle;
@@ -427,12 +436,20 @@
         }
       }
       updateModalServicePreview(selectedServiceTitle);
-      document.getElementById('salon-modal').classList.remove('hidden');
+      salonModal.classList.remove('hidden');
+      salonModal.classList.add('flex');
     }
 
     function closeBookingModal() {
-      document.getElementById('salon-modal').classList.add('hidden');
+      salonModal.classList.add('hidden');
+      salonModal.classList.remove('flex');
     }
+
+    salonModal.addEventListener('click', (e) => {
+      if (e.target === salonModal) {
+        closeBookingModal();
+      }
+    });
 
     function onServiceSelectChange() {
       const select = document.getElementById('salon-service-select');
@@ -451,8 +468,18 @@
       const date = document.getElementById('salon-date').value;
       const slotInput = document.querySelector('input[name="salon-slot"]:checked');
       const slot = slotInput ? slotInput.value : 'Morning Slot';
-      const name = document.getElementById('client-name').value;
-      const phone = document.getElementById('client-phone').value;
+      const nameInput = document.getElementById('client-name');
+      const phoneInput = document.getElementById('client-phone');
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      if (!name) {
+        nameInput.focus();
+        return;
+      }
+      if (!phone) {
+        phoneInput.focus();
+        return;
+      }
 
       const text = `*NEW SALON APPOINTMENT - Aura Luxe*%0A--------------------------------%0A*Client:* ${encodeURIComponent(name)} (${encodeURIComponent(phone)})%0A*Service:* ${encodeURIComponent(service)} (₹${encodeURIComponent(fee)})%0A*Stylist:* ${encodeURIComponent(stylist)}%0A*Date:* ${encodeURIComponent(date)}%0A*Slot:* ${encodeURIComponent(slot)}%0A--------------------------------%0APlease confirm salon slot and stylist availability!`;
 
@@ -464,9 +491,11 @@
       closeBookingModal();
     }
 
-    // Set default date to today
-    const today = new Date();
-    document.getElementById('salon-date').value = today.toISOString().split('T')[0];
+    // Set default date and min bound in local timezone (avoids UTC off-by-one before 05:30 IST)
+    const todayStr = formatLocalDate(new Date());
+    const salonDateInput = document.getElementById('salon-date');
+    salonDateInput.value = todayStr;
+    salonDateInput.min = todayStr;
 
     // Keyboard accessibility
     document.addEventListener('keydown', (e) => {

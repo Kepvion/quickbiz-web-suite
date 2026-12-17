@@ -128,7 +128,7 @@
   </main>
 
   <!-- Interactive Order Modal / Drawer -->
-  <div id="order-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all">
+  <div id="order-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-all">
     <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl relative animate-in fade-in slide-in-from-bottom-4 duration-200">
       <div class="w-12 h-1.5 bg-gray-300 rounded-full mx-auto mb-3 sm:hidden"></div>
       <button onclick="closeModal()" aria-label="Close modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 bg-gray-100 rounded-full w-10 h-10 flex items-center justify-center font-bold text-base active:scale-95 transition">✕</button>
@@ -352,10 +352,20 @@
 
     let selectedProduct = products[0];
 
-    // Set default date to tomorrow
-    const tomorrow = new Date();
+    function formatLocalDate(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    // Set default date to tomorrow and disallow past dates in local timezone
+    const todayDate = new Date();
+    const tomorrow = new Date(todayDate);
     tomorrow.setDate(tomorrow.getDate() + 1);
-    document.getElementById('order-date').value = tomorrow.toISOString().split('T')[0];
+    const orderDateInput = document.getElementById('order-date');
+    orderDateInput.min = formatLocalDate(todayDate);
+    orderDateInput.value = formatLocalDate(tomorrow);
 
     function renderProducts(items) {
       const grid = document.getElementById('product-grid');
@@ -400,15 +410,20 @@
       }
     }
 
+    const orderModal = document.getElementById('order-modal');
+
     function openOrderModal(id) {
       selectedProduct = products.find(p => p.id === id);
+      currentQuantity = 1;
+      document.getElementById('qty-display').innerText = currentQuantity;
       document.getElementById('modal-img').src = selectedProduct.image;
       document.getElementById('modal-title').innerText = selectedProduct.title;
       document.getElementById('modal-cat').innerText = selectedProduct.tag;
       document.getElementById('modal-price-display').innerText = `Base: ₹${selectedProduct.priceHalfKg} (0.5 kg)`;
       
       calculateTotal();
-      document.getElementById('order-modal').classList.remove('hidden');
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
     }
 
     let currentQuantity = 1;
@@ -420,8 +435,15 @@
     }
 
     function closeModal() {
-      document.getElementById('order-modal').classList.add('hidden');
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
     }
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) {
+        closeModal();
+      }
+    });
 
     function updateFlavor(flavorName, note) {
       document.getElementById('flavor-active-note').innerText = note;
@@ -450,12 +472,22 @@
       const weight = document.querySelector('input[name="weight"]:checked').value;
       const flavorInput = document.querySelector('input[name="flavor"]:checked');
       const flavor = flavorInput ? flavorInput.value : 'Classic Belgian Ganache';
-      const msg = document.getElementById('cake-msg').value || 'None';
+      const msg = document.getElementById('cake-msg').value.trim() || 'None';
       const isEggless = document.getElementById('eggless-check').checked ? 'Yes (100% Eggless)' : 'Standard with egg';
-      const date = document.getElementById('order-date').value;
+      const date = orderDateInput.value;
       const slot = document.getElementById('order-slot').value;
-      const name = document.getElementById('cust-name').value;
-      const loc = document.getElementById('cust-loc').value;
+      const nameInput = document.getElementById('cust-name');
+      const locInput = document.getElementById('cust-loc');
+      const name = nameInput.value.trim();
+      const loc = locInput.value.trim();
+      if (!name) {
+        nameInput.focus();
+        return;
+      }
+      if (!loc) {
+        locInput.focus();
+        return;
+      }
 
       // Clean WhatsApp message formatting
       const text = `*NEW CAKE ORDER - Velvet %26 Whisk*%0A--------------------------------%0A*Customer:* ${encodeURIComponent(name)}%0A*Item:* ${encodeURIComponent(selectedProduct.title)}%0A*Quantity:* ${encodeURIComponent(currentQuantity)}%0A*Weight:* ${encodeURIComponent(weight)} kg%0A*Preference:* ${encodeURIComponent(isEggless)}%0A*Flavor/Base:* ${encodeURIComponent(flavor)}%0A*Message on Cake:* "${encodeURIComponent(msg)}"%0A*Date:* ${encodeURIComponent(date)} (${encodeURIComponent(slot)})%0A*Delivery Area:* ${encodeURIComponent(loc)}%0A*Estimated Total:* ₹${encodeURIComponent(total)}%0A--------------------------------%0APlease confirm kitchen availability and UPI payment details!`;
